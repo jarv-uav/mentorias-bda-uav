@@ -55,12 +55,6 @@ public class CarreraMentorController : ControllerBase
             return BadRequest(new { message = $"La carrera con ID {relacion.CarreraIdCarrera} no existe." });
         }
 
-        var mentorExiste = await _context.Mentores.AnyAsync(m => m.IdMentor == relacion.MentorIdMentor);
-        if (!mentorExiste)
-        {
-            return BadRequest(new { message = $"El mentor con ID '{relacion.MentorIdMentor}' no existe." });
-        }
-
         _context.CarreraMentores.Add(relacion);
         await _context.SaveChangesAsync();
 
