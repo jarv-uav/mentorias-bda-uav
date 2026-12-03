@@ -1,6 +1,489 @@
 @Mentorias.API_HostAddress = http://localhost:5157
 
-GET {{Mentorias.API_HostAddress}}/weatherforecast/
+### ============================================================================
+### 1. ESCUELA (/api/Escuela)
+### ============================================================================
+
+# TC-ESC-01: Obtener todas las escuelas (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Escuela
 Accept: application/json
 
 ###
+
+# TC-ESC-02: Crear una nueva escuela (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/Escuela
+Content-Type: application/json
+
+{
+  "nombre": "Ingeniería y Negocios Digitales",
+  "estado": true
+}
+
+###
+
+# TC-ESC-03: Obtener escuela por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Escuela/1
+Accept: application/json
+
+###
+
+# TC-ESC-04: Obtener escuela por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/Escuela/99999
+Accept: application/json
+
+###
+
+# TC-ESC-05: Actualizar escuela existente (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/Escuela/1
+Content-Type: application/json
+
+{
+  "idEscuela": 1,
+  "nombre": "Ingeniería y Negocios Digitales Actualizada",
+  "estado": true
+}
+
+###
+
+# TC-ESC-06: Eliminar escuela (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/Escuela/1
+
+### ============================================================================
+### 2. SEMAFORO (/api/Semaforo)
+### ============================================================================
+
+# TC-SEM-01: Obtener todos los semáforos (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Semaforo
+Accept: application/json
+
+###
+
+# TC-SEM-02: Crear un nuevo semáforo (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/Semaforo
+Content-Type: application/json
+
+{
+  "nombreSemaforo": "Verde",
+  "descripcion": "Alumno sin riesgo académico",
+  "color": "00FF00"
+}
+
+###
+
+# TC-SEM-03: Obtener semáforo por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Semaforo/1
+Accept: application/json
+
+###
+
+# TC-SEM-04: Obtener semáforo por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/Semaforo/99999
+Accept: application/json
+
+###
+
+# TC-SEM-05: Actualizar semáforo existente (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/Semaforo/1
+Content-Type: application/json
+
+{
+  "idSemaforo": 1,
+  "nombreSemaforo": "Amarillo",
+  "descripcion": "Requiere seguimiento preventivo",
+  "color": "FFFF00"
+}
+
+###
+
+# TC-SEM-06: Eliminar semáforo (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/Semaforo/1
+
+### ============================================================================
+### 3. ESTADO MENTORIA (/api/EstadoMentoria)
+### ============================================================================
+
+# TC-EST-01: Obtener todos los estados de mentoría (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/EstadoMentoria
+Accept: application/json
+
+###
+
+# TC-EST-02: Crear un estado de mentoría (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/EstadoMentoria
+Content-Type: application/json
+
+{
+  "estado": "Programada",
+  "descripcion": "Sesión agendada y confirmada por el mentor"
+}
+
+###
+
+# TC-EST-03: Obtener estado de mentoría por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/EstadoMentoria/1
+Accept: application/json
+
+###
+
+# TC-EST-04: Obtener estado de mentoría por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/EstadoMentoria/99999
+Accept: application/json
+
+###
+
+# TC-EST-05: Actualizar estado de mentoría (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/EstadoMentoria/1
+Content-Type: application/json
+
+{
+  "idEstado": 1,
+  "estado": "Completada",
+  "descripcion": "Sesión de mentoría realizada con éxito"
+}
+
+###
+
+# TC-EST-06: Eliminar estado de mentoría (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/EstadoMentoria/1
+
+### ============================================================================
+### 4. COORDINACION (/api/Coordinacion)
+### ============================================================================
+
+# TC-COO-01: Obtener todos los coordinadores (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Coordinacion
+Accept: application/json
+
+###
+
+# TC-COO-02: Crear un coordinador (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/Coordinacion
+Content-Type: application/json
+
+{
+  "idCoordinador": "COO001",
+  "nombre": "Laura",
+  "apellidoPaterno": "Mendoza",
+  "apellidoMaterno": "Ruiz",
+  "correoInstitucional": "laura@anahuac.mx",
+  "estado": true
+}
+
+###
+
+# TC-COO-03: Obtener coordinador por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Coordinacion/COO001
+Accept: application/json
+
+###
+
+# TC-COO-04: Obtener coordinador por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/Coordinacion/NOEXISTE
+Accept: application/json
+
+###
+
+# TC-COO-05: Actualizar coordinador (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/Coordinacion/COO001
+Content-Type: application/json
+
+{
+  "idCoordinador": "COO001",
+  "nombre": "Laura Elena",
+  "apellidoPaterno": "Mendoza",
+  "apellidoMaterno": "Ruiz",
+  "correoInstitucional": "laura@anahuac.mx",
+  "estado": true
+}
+
+###
+
+# TC-COO-06: Eliminar coordinador (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/Coordinacion/COO001
+
+### ============================================================================
+### 5. MENTOR (/api/Mentor)
+### ============================================================================
+
+# TC-MTR-01: Obtener todos los mentores (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Mentor
+Accept: application/json
+
+###
+
+# TC-MTR-02: Crear un mentor válido (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/Mentor
+Content-Type: application/json
+
+{
+  "idMentor": "MTR001",
+  "nombre": "Carlos",
+  "apellidoPaterno": "Ramírez",
+  "apellidoMaterno": "Sánchez",
+  "correoInstitucional": "carlos.ramirez@anahuac.mx",
+  "telefono": "2711234567",
+  "estado": true
+}
+
+###
+
+# TC-MTR-03: Obtener mentor por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Mentor/MTR001
+Accept: application/json
+
+###
+
+# TC-MTR-04: Obtener mentor por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/Mentor/NOEXISTE
+Accept: application/json
+
+###
+
+# TC-MTR-05: Actualizar mentor existente (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/Mentor/MTR001
+Content-Type: application/json
+
+{
+  "idMentor": "MTR001",
+  "nombre": "Carlos Alberto",
+  "apellidoPaterno": "Ramírez",
+  "apellidoMaterno": "Sánchez",
+  "correoInstitucional": "carlos.ramirez@anahuac.mx",
+  "telefono": "2717654321",
+  "estado": true
+}
+
+###
+
+# TC-MTR-06: Eliminar mentor (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/Mentor/MTR001
+
+### ============================================================================
+### 6. CARRERA (/api/Carrera) - Requiere idEscuela existente
+### ============================================================================
+
+# TC-CAR-01: Obtener todas las carreras (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Carrera
+Accept: application/json
+
+###
+
+# TC-CAR-02: Crear una carrera válida (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/Carrera
+Content-Type: application/json
+
+{
+  "nombre": "Ingeniería en Tecnologías de la Información y Negocios Digitales",
+  "estado": true,
+  "idEscuela": 1
+}
+
+###
+
+# TC-CAR-03: Obtener carrera por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Carrera/1
+Accept: application/json
+
+###
+
+# TC-CAR-04: Obtener carrera por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/Carrera/99999
+Accept: application/json
+
+###
+
+# TC-CAR-05: Actualizar carrera (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/Carrera/1
+Content-Type: application/json
+
+{
+  "idCarrera": 1,
+  "nombre": "Ingeniería en TI y Negocios Digitales",
+  "estado": true,
+  "idEscuela": 1
+}
+
+###
+
+# TC-CAR-06: Eliminar carrera (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/Carrera/1
+
+### ============================================================================
+### 7. CARRERA_MENTOR (/api/CarreraMentor) - Llave compuesta (carreraId/mentorId)
+### ============================================================================
+
+# TC-CM-01: Obtener todas las asignaciones carrera-mentor (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/CarreraMentor
+Accept: application/json
+
+###
+
+# TC-CM-02: Asignar un mentor a una carrera (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/CarreraMentor
+Content-Type: application/json
+
+{
+  "carreraIdCarrera": 1,
+  "mentorIdMentor": "MTR001"
+}
+
+###
+
+# TC-CM-03: Consultar asignación específica carrera-mentor (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/CarreraMentor/1/MTR001
+Accept: application/json
+
+###
+
+# TC-CM-04: Consultar asignación inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/CarreraMentor/99999/NOEXISTE
+Accept: application/json
+
+###
+
+# TC-CM-05: Eliminar asignación carrera-mentor (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/CarreraMentor/1/MTR001
+
+### ============================================================================
+### 8. HORARIO DISPONIBLE (/api/HorarioDisponible) - Requiere idMentor existente
+### ============================================================================
+
+# TC-HOR-01: Obtener todos los horarios disponibles (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/HorarioDisponible
+Accept: application/json
+
+###
+
+# TC-HOR-02: Crear un horario disponible válido (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/HorarioDisponible
+Content-Type: application/json
+
+{
+  "diaSemana": "LUN",
+  "horaInicio": "10:00:00",
+  "horaFin": "11:00:00",
+  "fecha": "2026-12-07",
+  "periodo": 202620,
+  "estado": true,
+  "idMentor": "MTR001"
+}
+
+###
+
+# TC-HOR-03: Obtener horario disponible por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/HorarioDisponible/1
+Accept: application/json
+
+###
+
+# TC-HOR-04: Obtener horario disponible por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/HorarioDisponible/99999
+Accept: application/json
+
+###
+
+# TC-HOR-05: Actualizar horario disponible (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/HorarioDisponible/1
+Content-Type: application/json
+
+{
+  "idHorario": 1,
+  "diaSemana": "MIE",
+  "horaInicio": "12:00:00",
+  "horaFin": "13:00:00",
+  "fecha": "2026-12-09",
+  "periodo": 202620,
+  "estado": true,
+  "idMentor": "MTR001"
+}
+
+###
+
+# TC-HOR-06: Eliminar horario disponible (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/HorarioDisponible/1
+
+### ============================================================================
+### 9. MENTORIA (/api/Mentoria) - Requiere idEstado, idSemaforo, idAlumno, idMentor
+### ============================================================================
+
+# TC-MEN-01: Obtener todas las mentorías (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Mentoria
+Accept: application/json
+
+###
+
+# TC-MEN-02: Crear una mentoría válida (Esperado: 201 Created)
+POST {{Mentorias.API_HostAddress}}/api/Mentoria
+Content-Type: application/json
+
+{
+  "fechaPropuesta": "2026-12-10",
+  "horaPropuesta": "10:30:00",
+  "motivo": "Seguimiento académico de quinto semestre",
+  "presencial": true,
+  "observaciones": "Revisar avance de materias clave",
+  "idEstado": 1,
+  "idSemaforo": 1,
+  "idAlumno": "ALU001",
+  "idMentor": "MTR001"
+}
+
+###
+
+# TC-MEN-03: Obtener mentoría por ID existente (Esperado: 200 OK)
+GET {{Mentorias.API_HostAddress}}/api/Mentoria/1
+Accept: application/json
+
+###
+
+# TC-MEN-04: Obtener mentoría por ID inexistente (Esperado: 404 Not Found)
+GET {{Mentorias.API_HostAddress}}/api/Mentoria/99999
+Accept: application/json
+
+###
+
+# TC-MEN-05: Actualizar mentoría existente (Esperado: 204 No Content / 200 OK)
+PUT {{Mentorias.API_HostAddress}}/api/Mentoria/1
+Content-Type: application/json
+
+{
+  "idMentoria": 1,
+  "fechaPropuesta": "2026-12-11",
+  "horaPropuesta": "11:00:00",
+  "motivo": "Seguimiento académico de quinto semestre",
+  "presencial": false,
+  "observaciones": "Reprogramada a modalidad virtual",
+  "idEstado": 1,
+  "idSemaforo": 1,
+  "idAlumno": "ALU001",
+  "idMentor": "MTR001"
+}
+
+###
+
+# TC-MEN-06: Eliminar mentoría (Esperado: 204 No Content / 200 OK)
+DELETE {{Mentorias.API_HostAddress}}/api/Mentoria/1
+
+### ============================================================================
+### 10. CASOS NEGATIVOS / VALIDACIÓN DE DATOS (400 Bad Request)
+### ============================================================================
+
+# TC-VAL-01: Crear escuela sin campo requerido 'nombre' (Esperado: 400 Bad Request)
+POST {{Mentorias.API_HostAddress}}/api/Escuela
+Content-Type: application/json
+
+{
+  "estado": true
+}
+
+###
+
+# TC-VAL-02: Actualizar escuela con ID de ruta distinto al del cuerpo (Esperado: 400 Bad Request)
+PUT {{Mentorias.API_HostAddress}}/api/Escuela/1
+Content-Type: application/json
+
+{
+  "idEscuela": 999,
+  "nombre": "ID inconsistente",
+  "estado": true
+}
