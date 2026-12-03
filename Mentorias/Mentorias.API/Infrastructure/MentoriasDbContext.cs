@@ -15,4 +15,8 @@ public class MentoriasDbContext : DbContext
     public DbSet<Carrera> Carreras => Set<Carrera>();
     public DbSet<Escuela> Escuelas => Set<Escuela>();
     public DbSet<CarreraMentor> CarreraMentores => Set<CarreraMentor>();
+    public DbSet<Mentoria> Mentorias => Set<Mentoria>();
+    public DbSet<Semaforo> Semaforos => Set<Semaforo>();
+    public DbSet<Mentor> Mentores => Set<Mentor>();
+    public DbSet<HorarioDisponible> HorariosDisponibles => Set<HorarioDisponible>();
 }
