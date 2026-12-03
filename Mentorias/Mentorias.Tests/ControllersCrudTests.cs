@@ -147,12 +147,20 @@ public class ControllersCrudTests
     public async Task CarreraController_Create_ReturnsCreated()
     {
         using var context = TestDbContextFactory.Create();
+        var escuela = new Escuela
+        {
+            Nombre = "Ingeniería",
+            Estado = true
+        };
+        context.Escuelas.Add(escuela);
+        await context.SaveChangesAsync();
+
         var controller = new CarreraController(context);
         var carrera = new Carrera
         {
             Nombre = "Ing. en TI y Negocios Digitales",
             Estado = true,
-            IdEscuela = 1
+            IdEscuela = escuela.IdEscuela
         };
 
         var createResult = await controller.Create(carrera);
