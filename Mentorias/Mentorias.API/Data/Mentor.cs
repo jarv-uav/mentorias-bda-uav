@@ -12,31 +12,30 @@ public class Mentor
     public string IdMentor { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(50)]
+    [MaxLength(20)]
     [Column("nombre")]
     public string Nombre { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(50)]
+    [MaxLength(20)]
     [Column("apellido_paterno")]
     public string ApellidoPaterno { get; set; } = string.Empty;
 
-    [MaxLength(50)]
+    [Required]
+    [MaxLength(20)]
     [Column("apellido_materno")]
-    public string? ApellidoMaterno { get; set; }
+    public string ApellidoMaterno { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(100)]
-    [Column("correo")]
-    public string Correo { get; set; } = string.Empty;
+    [MaxLength(30)]
+    [Column("correo_institucional")]
+    public string CorreoInstitucional { get; set; } = string.Empty;
 
-    [MaxLength(20)]
+    [Required]
+    [MaxLength(15)]
     [Column("telefono")]
-    public string? Telefono { get; set; }
+    public string Telefono { get; set; } = string.Empty;
 
-    [Column("activo")]
-    public bool Activo { get; set; } = true;
-
-    [Column("idcoordinacion")]
-    public int IdCoordinacion { get; set; }
+    [Column("estado")]
+    public bool Estado { get; set; } = true;
 }

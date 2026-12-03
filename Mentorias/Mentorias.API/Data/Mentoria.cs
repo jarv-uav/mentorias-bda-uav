@@ -16,8 +16,9 @@ public class Mentoria
     [Column("hora_propuesta")]
     public TimeOnly HoraPropuesta { get; set; }
 
+    [Required]
     [Column("motivo")]
-    public int? Motivo { get; set; }
+    public string Motivo { get; set; } = string.Empty;
 
     [Column("presencial")]
     public bool Presencial { get; set; } = true;

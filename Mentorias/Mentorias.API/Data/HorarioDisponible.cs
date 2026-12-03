@@ -10,8 +10,10 @@ public class HorarioDisponible
     [Column("idhorario")]
     public int IdHorario { get; set; }
 
-    [Column("dia_semana")]
-    public byte DiaSemana { get; set; }
+    [Required]
+    [MaxLength(3)]
+    [Column("dia_semana", TypeName = "varchar(3)")]
+    public string DiaSemana { get; set; } = string.Empty;
 
     [Column("hora_inicio")]
     public TimeOnly HoraInicio { get; set; }
@@ -19,8 +21,15 @@ public class HorarioDisponible
     [Column("hora_fin")]
     public TimeOnly HoraFin { get; set; }
 
-    [Column("activo")]
-    public bool Activo { get; set; } = true;
+    [Column("fecha")]
+    public DateOnly Fecha { get; set; }
+
+    [Required]
+    [Column("periodo")]
+    public int Periodo { get; set; }
+
+    [Column("estado")]
+    public bool Estado { get; set; } = true;
 
     [Required]
     [MaxLength(10)]
