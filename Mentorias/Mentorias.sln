@@ -7,6 +7,8 @@ Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "Mentorias.DB", "Mentorias.D
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mentorias.API", "Mentorias.API\Mentorias.API.csproj", "{8EAFB030-6F13-45ED-8188-B1D6E741ADC9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mentorias.Tests", "Mentorias.Tests\Mentorias.Tests.csproj", "{5EE409F7-D6DB-470D-8A0C-218E57E382C6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,18 @@ Global
 		{8EAFB030-6F13-45ED-8188-B1D6E741ADC9}.Release|x64.Build.0 = Release|Any CPU
 		{8EAFB030-6F13-45ED-8188-B1D6E741ADC9}.Release|x86.ActiveCfg = Release|Any CPU
 		{8EAFB030-6F13-45ED-8188-B1D6E741ADC9}.Release|x86.Build.0 = Release|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Debug|x64.Build.0 = Debug|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Debug|x86.Build.0 = Debug|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Release|x64.ActiveCfg = Release|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Release|x64.Build.0 = Release|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Release|x86.ActiveCfg = Release|Any CPU
+		{5EE409F7-D6DB-470D-8A0C-218E57E382C6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
